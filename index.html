@@ -88,7 +88,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 155px;
+      max-width: 150px;
     }
     .brand small {
       display: block;
@@ -196,7 +196,11 @@
     .section-head p { color: var(--muted); font-size: 0.92rem; }
 
     .booking-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    .booking-grid.single-col { grid-template-columns: 1fr; max-width: 780px; margin: 0 auto; }
+
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 22px; box-shadow: var(--shadow); }
+    .auth-subpage-panel { max-width: 540px; margin: 0 auto; }
+
     .panel-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
     .panel-sub { font-size: 0.87rem; color: var(--muted); margin-bottom: 16px; }
     .form-group { margin-bottom: 14px; }
@@ -330,6 +334,7 @@
       .nav-links { display: flex; }
       .hero-grid { grid-template-columns: 1.22fr 0.78fr; padding: 34px; }
       .booking-grid { grid-template-columns: 1.25fr 0.75fr; }
+      .booking-grid.single-col { grid-template-columns: 1fr; }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
       .contact-card { grid-template-columns: 1fr 1.1fr; padding: 28px; }
       .mobile-bar { display: none; }
@@ -359,9 +364,9 @@
       </nav>
 
       <div class="header-actions">
-        <!-- Giriş yapılmamışsa Randevu Al, giriş yapılmışsa Müşteri Adı + 3 Çizgi -->
-        <button type="button" id="topBookingBtn" class="btn btn-teal btn-sm" onclick="openView('home', event, 'randevu')">
-          Randevu Al
+        <!-- Giriş yapılmamışsa sürekli "Giriş Yap" butonu; giriş yapılmışsa Müşteri Adı + 3 Çizgi -->
+        <button type="button" id="topLoginBtn" class="btn btn-teal btn-sm" onclick="openView('auth')">
+          Giriş Yap
         </button>
 
         <button type="button" id="topMemberNameBtn" class="member-chip-btn" style="display: none;" onclick="openView('member')">
@@ -398,7 +403,7 @@
                 istediğin gün ve saatte muayene, aşı veya bakım randevunu kolayca oluştur.
               </p>
               <div class="hero-actions">
-                <a href="#randevu" class="btn btn-teal">Randevu &amp; Kayıt Ekranı</a>
+                <a href="#randevu" class="btn btn-teal">Randevu Ekranına Git</a>
                 <a href="#" class="btn btn-wa" data-wa="Merhaba Kapaklı Elit Veterinerlik, randevu ve muayene bilgisi almak istiyorum.">
                   WhatsApp'tan Yaz
                 </a>
@@ -418,7 +423,7 @@
                 <li>🦜 Kuş &amp; Papağan sağlık kontrolü ve bakım danışmanlığı</li>
                 <li>💳 500 TL kapora onayı ile düzenli randevu planı</li>
               </ul>
-              <a href="#randevu" class="btn btn-amber">Hemen Kaydol veya Randevu Al</a>
+              <a href="#randevu" class="btn btn-amber">Hemen Randevu Al</a>
             </aside>
           </div>
         </div>
@@ -427,11 +432,11 @@
       <section id="randevu">
         <div class="container">
           <div class="section-head">
-            <h2>Üye Girişi / Kaydı &amp; Randevu Oluşturma</h2>
-            <p>Giriş yaptıktan sonra sağ üstteki adına veya 3 çizgi menüye dokunarak kendi bilgilerini ayrı ekranda görüntüleyebilirsin.</p>
+            <h2>Randevu Oluşturma</h2>
+            <p>İstediğin günü ve saati seç, 500 TL kapora gönderimini onaylayarak randevunu oluştur.</p>
           </div>
 
-          <div class="booking-grid">
+          <div class="booking-grid" id="homeBookingGrid">
             <!-- Randevu Formu -->
             <div class="panel">
               <div class="panel-title">Gün ve Saat Seçerek Randevu Al</div>
@@ -520,44 +525,42 @@
               </form>
             </div>
 
-            <!-- Üye Giriş / Kayıt Kutusu -->
-            <div class="panel">
+            <!-- Üye Giriş / Kayıt Kutusu (Yalnızca giriş yapılmamışken ana sayfada görünür) -->
+            <div class="panel" id="homeAuthCard">
               <div class="panel-title">Üye Girişi &amp; Yeni Kayıt</div>
               <div class="panel-sub">Giriş yap veya kayıt ol; evcil hayvan türü ve adı kayıt sırasında seçilir.</div>
-              <div id="authAlert" class="alert"></div>
+              <div id="homeAuthAlert" class="alert"></div>
 
               <div class="tabs">
-                <button type="button" id="tabLogin" class="tab-btn active">Giriş Yap</button>
-                <button type="button" id="tabRegister" class="tab-btn">Üye Ol / Kaydol</button>
+                <button type="button" id="homeTabLogin" class="tab-btn active" onclick="switchAuthMode('login')">Giriş Yap</button>
+                <button type="button" id="homeTabRegister" class="tab-btn" onclick="switchAuthMode('register')">Üye Ol / Kaydol</button>
               </div>
 
-              <!-- Giriş Yap: Sadece Telefon ve Parola -->
-              <form id="loginForm" novalidate>
+              <form id="homeLoginForm" novalidate>
                 <div class="form-group">
-                  <label for="loginPhone">Telefon Numarası</label>
-                  <input type="tel" id="loginPhone" placeholder="05XX XXX XX XX" />
+                  <label for="homeLoginPhone">Telefon Numarası</label>
+                  <input type="tel" id="homeLoginPhone" placeholder="05XX XXX XX XX" />
                 </div>
                 <div class="form-group">
-                  <label for="loginPass">Parola</label>
-                  <input type="password" id="loginPass" placeholder="Parolanız" />
+                  <label for="homeLoginPass">Parola</label>
+                  <input type="password" id="homeLoginPass" placeholder="Parolanız" />
                 </div>
                 <button type="submit" class="btn btn-teal" style="width: 100%;">Giriş Yap</button>
               </form>
 
-              <!-- Üye Ol / Kaydol: Evcil Hayvan Türü + Adı + Telefon + Parola -->
-              <form id="registerForm" style="display: none;" novalidate>
+              <form id="homeRegisterForm" style="display: none;" novalidate>
                 <div class="form-group">
-                  <label for="regOwnerName">Adınız Soyadınız</label>
-                  <input type="text" id="regOwnerName" placeholder="Adınız Soyadınız" />
+                  <label for="homeRegOwnerName">Adınız Soyadınız</label>
+                  <input type="text" id="homeRegOwnerName" placeholder="Adınız Soyadınız" />
                 </div>
                 <div class="form-group">
-                  <label for="regPhone">Telefon Numarası *</label>
-                  <input type="tel" id="regPhone" placeholder="05XX XXX XX XX" />
+                  <label for="homeRegPhone">Telefon Numarası *</label>
+                  <input type="tel" id="homeRegPhone" placeholder="05XX XXX XX XX" />
                 </div>
                 <div class="two-col">
                   <div class="form-group">
-                    <label for="regPetType">Evcil Hayvan Türü *</label>
-                    <select id="regPetType">
+                    <label for="homeRegPetType">Evcil Hayvan Türü *</label>
+                    <select id="homeRegPetType">
                       <option value="">Seçiniz...</option>
                       <option value="Kedi">Kedi</option>
                       <option value="Köpek">Köpek</option>
@@ -566,13 +569,13 @@
                     </select>
                   </div>
                   <div class="form-group">
-                    <label for="regPetName">Evcil Hayvan Adı *</label>
-                    <input type="text" id="regPetName" placeholder="Örn: Mırmır, Max..." />
+                    <label for="homeRegPetName">Evcil Hayvan Adı *</label>
+                    <input type="text" id="homeRegPetName" placeholder="Örn: Mırmır, Max..." />
                   </div>
                 </div>
                 <div class="form-group">
-                  <label for="regPass">Parola *</label>
-                  <input type="password" id="regPass" placeholder="En az 4 karakter" />
+                  <label for="homeRegPass">Parola *</label>
+                  <input type="password" id="homeRegPass" placeholder="En az 4 karakter" />
                 </div>
                 <button type="submit" class="btn btn-amber" style="width: 100%;">Üye Ol ve Kaydol</button>
               </form>
@@ -624,7 +627,73 @@
       </section>
     </div>
 
-    <!-- AYRI MÜŞTERİ SAYFASI -->
+    <!-- AYRI MÜŞTERİ GİRİŞ & KAYIT SAYFASI -->
+    <section id="authView" style="display: none;">
+      <div class="container">
+        <div class="panel auth-subpage-panel">
+          <div class="subpage-bar">
+            <div>
+              <div class="panel-title">Müşteri Giriş &amp; Kayıt Ekranı</div>
+              <div class="panel-sub" style="margin-bottom: 0;">Telefon numarası ve parola ile giriş yap veya yeni hesap oluştur.</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openView('home')">← Ana Sayfa</button>
+          </div>
+
+          <div id="subAuthAlert" class="alert"></div>
+
+          <div class="tabs">
+            <button type="button" id="subTabLogin" class="tab-btn active" onclick="switchAuthMode('login')">Giriş Yap</button>
+            <button type="button" id="subTabRegister" class="tab-btn" onclick="switchAuthMode('register')">Üye Ol / Kaydol</button>
+          </div>
+
+          <form id="subLoginForm" novalidate>
+            <div class="form-group">
+              <label for="subLoginPhone">Telefon Numarası</label>
+              <input type="tel" id="subLoginPhone" placeholder="05XX XXX XX XX" />
+            </div>
+            <div class="form-group">
+              <label for="subLoginPass">Parola</label>
+              <input type="password" id="subLoginPass" placeholder="Parolanız" />
+            </div>
+            <button type="submit" class="btn btn-teal" style="width: 100%;">Giriş Yap</button>
+          </form>
+
+          <form id="subRegisterForm" style="display: none;" novalidate>
+            <div class="form-group">
+              <label for="subRegOwnerName">Adınız Soyadınız</label>
+              <input type="text" id="subRegOwnerName" placeholder="Adınız Soyadınız" />
+            </div>
+            <div class="form-group">
+              <label for="subRegPhone">Telefon Numarası *</label>
+              <input type="tel" id="subRegPhone" placeholder="05XX XXX XX XX" />
+            </div>
+            <div class="two-col">
+              <div class="form-group">
+                <label for="subRegPetType">Evcil Hayvan Türü *</label>
+                <select id="subRegPetType">
+                  <option value="">Seçiniz...</option>
+                  <option value="Kedi">Kedi</option>
+                  <option value="Köpek">Köpek</option>
+                  <option value="Kuş">Kuş</option>
+                  <option value="Papağan">Papağan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="subRegPetName">Evcil Hayvan Adı *</label>
+                <input type="text" id="subRegPetName" placeholder="Örn: Mırmır, Max..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subRegPass">Parola *</label>
+              <input type="password" id="subRegPass" placeholder="En az 4 karakter" />
+            </div>
+            <button type="submit" class="btn btn-amber" style="width: 100%;">Üye Ol ve Kaydol</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- AYRI MÜŞTERİ PROFİL & RANDEVULAR SAYFASI -->
     <section id="memberView" style="display: none;">
       <div class="container">
         <div class="panel">
@@ -638,7 +707,7 @@
 
           <div id="memberSubpageEmpty" style="display: none;">
             <p class="appt-meta" style="margin-bottom: 12px;">Henüz müşteri girişi yapılmadı.</p>
-            <button type="button" class="btn btn-teal btn-sm" onclick="openView('home', null, 'randevu')">Giriş Yap / Kaydol</button>
+            <button type="button" class="btn btn-teal btn-sm" onclick="openView('auth')">Giriş Yap / Kaydol</button>
           </div>
 
           <div id="memberSubpageContent" style="display: none;">
@@ -750,10 +819,10 @@
     const memoryStore = {};
 
     const STORAGE_KEYS = {
-      users: "elit_vet_users_v3",
-      appts: "elit_vet_appts_v3",
-      currentUser: "elit_vet_current_user_v3",
-      staffAuth: "elit_vet_staff_auth_v3"
+      users: "elit_vet_users_v4",
+      appts: "elit_vet_appts_v4",
+      currentUser: "elit_vet_current_user_v4",
+      staffAuth: "elit_vet_staff_auth_v4"
     };
 
     const DEFAULT_SLOTS = [
@@ -825,14 +894,12 @@
 
     function openView(viewName, event = null, anchorId = null) {
       if (event) event.preventDefault();
-      const homeView = document.getElementById("homeView");
-      const memberView = document.getElementById("memberView");
-      const staffView = document.getElementById("staffView");
+      document.getElementById("homeView").style.display = viewName === "home" ? "block" : "none";
+      document.getElementById("authView").style.display = viewName === "auth" ? "block" : "none";
+      document.getElementById("memberView").style.display = viewName === "member" ? "block" : "none";
+      document.getElementById("staffView").style.display = viewName === "staff" ? "block" : "none";
 
-      homeView.style.display = viewName === "home" ? "block" : "none";
-      memberView.style.display = viewName === "member" ? "block" : "none";
-      staffView.style.display = viewName === "staff" ? "block" : "none";
-
+      if (viewName === "home") syncHomeAuthVisibility();
       if (viewName === "member") renderMemberSubpage();
       if (viewName === "staff") renderStaffAuth();
 
@@ -846,23 +913,37 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function syncHomeAuthVisibility() {
+      const user = getActiveUser();
+      const authCard = document.getElementById("homeAuthCard");
+      const bookingGrid = document.getElementById("homeBookingGrid");
+      if (user) {
+        authCard.style.display = "none";
+        bookingGrid.classList.add("single-col");
+      } else {
+        authCard.style.display = "block";
+        bookingGrid.classList.remove("single-col");
+      }
+    }
+
     function renderHeaderUserState() {
       const user = getActiveUser();
-      const topBookingBtn = document.getElementById("topBookingBtn");
+      const topLoginBtn = document.getElementById("topLoginBtn");
       const topMemberNameBtn = document.getElementById("topMemberNameBtn");
       const topMemberMenuBtn = document.getElementById("topMemberMenuBtn");
       const topMemberNameText = document.getElementById("topMemberNameText");
 
       if (user) {
-        topBookingBtn.style.display = "none";
+        topLoginBtn.style.display = "none";
         topMemberNameText.textContent = user.ownerName;
         topMemberNameBtn.style.display = "inline-flex";
         topMemberMenuBtn.style.display = "inline-flex";
       } else {
-        topBookingBtn.style.display = "inline-flex";
+        topLoginBtn.style.display = "inline-flex";
         topMemberNameBtn.style.display = "none";
         topMemberMenuBtn.style.display = "none";
       }
+      syncHomeAuthVisibility();
     }
 
     function resetDepositConfirmation() {
@@ -1013,53 +1094,50 @@
       window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     });
 
-    const tabLogin = document.getElementById("tabLogin");
-    const tabRegister = document.getElementById("tabRegister");
-    const loginForm = document.getElementById("loginForm");
-    const registerForm = document.getElementById("registerForm");
-
-    function switchAuthTab(mode) {
-      hideAlert("authAlert");
+    function switchAuthMode(mode) {
+      hideAlert("homeAuthAlert");
+      hideAlert("subAuthAlert");
       const isReg = mode === "register";
-      tabRegister.classList.toggle("active", isReg);
-      tabLogin.classList.toggle("active", !isReg);
-      registerForm.style.display = isReg ? "block" : "none";
-      loginForm.style.display = isReg ? "none" : "block";
+
+      ["homeTabLogin", "subTabLogin"].forEach((id) => {
+        document.getElementById(id).classList.toggle("active", !isReg);
+      });
+      ["homeTabRegister", "subTabRegister"].forEach((id) => {
+        document.getElementById(id).classList.toggle("active", isReg);
+      });
+
+      document.getElementById("homeLoginForm").style.display = isReg ? "none" : "block";
+      document.getElementById("homeRegisterForm").style.display = isReg ? "block" : "none";
+      document.getElementById("subLoginForm").style.display = isReg ? "none" : "block";
+      document.getElementById("subRegisterForm").style.display = isReg ? "block" : "none";
     }
 
-    tabLogin.addEventListener("click", () => switchAuthTab("login"));
-    tabRegister.addEventListener("click", () => switchAuthTab("register"));
-
-    registerForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      hideAlert("authAlert");
-
-      const ownerName = document.getElementById("regOwnerName").value.trim() || "Üye";
-      const phone = normalizePhone(document.getElementById("regPhone").value);
-      const petType = document.getElementById("regPetType").value;
-      const petName = document.getElementById("regPetName").value.trim();
-      const pass = document.getElementById("regPass").value;
+    function handleRegister(ownerNameRaw, phoneRaw, petType, petNameRaw, pass, alertId) {
+      hideAlert(alertId);
+      const ownerName = ownerNameRaw.trim() || "Üye";
+      const phone = normalizePhone(phoneRaw);
+      const petName = petNameRaw.trim();
 
       if (phone.length < 7) {
-        showAlert("authAlert", "Lütfen geçerli bir telefon numarası girin.", "err");
+        showAlert(alertId, "Lütfen geçerli bir telefon numarası girin.", "err");
         return;
       }
       if (!petType) {
-        showAlert("authAlert", "Lütfen evcil hayvan türünü (Kedi, Köpek, Kuş veya Papağan) seçin.", "err");
+        showAlert(alertId, "Lütfen evcil hayvan türünü (Kedi, Köpek, Kuş veya Papağan) seçin.", "err");
         return;
       }
       if (!petName) {
-        showAlert("authAlert", "Lütfen evcil hayvanınızın adını girin.", "err");
+        showAlert(alertId, "Lütfen evcil hayvanınızın adını girin.", "err");
         return;
       }
       if (!pass || pass.length < 4) {
-        showAlert("authAlert", "Parola en az 4 karakter olmalıdır.", "err");
+        showAlert(alertId, "Parola en az 4 karakter olmalıdır.", "err");
         return;
       }
 
       const users = loadJSON(STORAGE_KEYS.users, []);
       if (users.some((u) => normalizePhone(u.phone) === phone)) {
-        showAlert("authAlert", "Bu telefon numarası ile zaten üyelik açılmış. Giriş sekmesinden giriş yapabilirsiniz.", "err");
+        showAlert(alertId, "Bu telefon numarası ile zaten üyelik açılmış. Giriş sekmesinden giriş yapabilirsiniz.", "err");
         return;
       }
 
@@ -1067,39 +1145,79 @@
       saveJSON(STORAGE_KEYS.users, users);
       saveJSON(STORAGE_KEYS.currentUser, phone);
 
-      registerForm.reset();
-      showAlert("authAlert", `Üyelik açıldı, ${ownerName}. Sağ üstteki adına basarak bilgilerini görebilirsin.`, "ok");
       syncFormWithCurrentUser();
       renderHeaderUserState();
       renderMemberSubpage();
-    });
+      openView("home", null, "randevu");
+    }
 
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      hideAlert("authAlert");
-
-      const phone = normalizePhone(document.getElementById("loginPhone").value);
-      const pass = document.getElementById("loginPass").value;
+    function handleLogin(phoneRaw, pass, alertId) {
+      hideAlert(alertId);
+      const phone = normalizePhone(phoneRaw);
       const users = loadJSON(STORAGE_KEYS.users, []);
       const found = users.find((u) => normalizePhone(u.phone) === phone && u.pass === pass);
 
       if (!found) {
-        showAlert("authAlert", "Telefon numarası veya parola hatalı.", "err");
+        showAlert(alertId, "Telefon numarası veya parola hatalı.", "err");
         return;
       }
 
       saveJSON(STORAGE_KEYS.currentUser, found.phone);
-      loginForm.reset();
-      showAlert("authAlert", `Hoş geldiniz, ${found.ownerName}.`, "ok");
       syncFormWithCurrentUser();
       renderHeaderUserState();
       renderMemberSubpage();
+      openView("home", null, "randevu");
+    }
+
+    document.getElementById("homeRegisterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleRegister(
+        document.getElementById("homeRegOwnerName").value,
+        document.getElementById("homeRegPhone").value,
+        document.getElementById("homeRegPetType").value,
+        document.getElementById("homeRegPetName").value,
+        document.getElementById("homeRegPass").value,
+        "homeAuthAlert"
+      );
+      e.target.reset();
+    });
+
+    document.getElementById("subRegisterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleRegister(
+        document.getElementById("subRegOwnerName").value,
+        document.getElementById("subRegPhone").value,
+        document.getElementById("subRegPetType").value,
+        document.getElementById("subRegPetName").value,
+        document.getElementById("subRegPass").value,
+        "subAuthAlert"
+      );
+      e.target.reset();
+    });
+
+    document.getElementById("homeLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleLogin(
+        document.getElementById("homeLoginPhone").value,
+        document.getElementById("homeLoginPass").value,
+        "homeAuthAlert"
+      );
+      e.target.reset();
+    });
+
+    document.getElementById("subLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleLogin(
+        document.getElementById("subLoginPhone").value,
+        document.getElementById("subLoginPass").value,
+        "subAuthAlert"
+      );
+      e.target.reset();
     });
 
     function logoutMember() {
       removeKey(STORAGE_KEYS.currentUser);
-      hideAlert("authAlert");
-      switchAuthTab("login");
+      switchAuthMode("login");
       renderHeaderUserState();
       renderMemberSubpage();
       openView("home");
