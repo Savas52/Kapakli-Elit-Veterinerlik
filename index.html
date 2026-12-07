@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kapaklı Elit Veterinerlik | Randevu &amp; Hasta Kayıt Sistemi</title>
+  <style>
+    :root {
+      --bg: #f3faf8;
+      --surface: #ffffff;
+      --surface-soft: #e9f6f2;
+      --ink: #132220;
+      --muted: #4f6662;
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-soft: #ccfbf1;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --border: #cde4de;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --wa: #16a34a;
+      --shadow: 0 18px 40px rgba(15, 118, 110, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(15, 118, 110, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 35%, rgba(217, 119, 6, 0.12), transparent 34%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 82px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+    .top-strip {
+      background: linear-gradient(90deg, #0d2624, #115e59 55%, #b45309);
+      color: #fff;
+      font-size: 0.83rem;
+      padding: 8px 14px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.02rem; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal), var(--amber));
+      color: #fff; display: grid; place-items: center; font-weight: 900; flex-shrink: 0;
+    }
+    .brand small { display: block; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+
+    .nav-links { display: none; gap: 20px; font-weight: 600; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--teal-dark); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 11px 16px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 10px; }
+    .btn-teal { background: linear-gradient(135deg, var(--teal), var(--teal-dark)); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #f59e0b, var(--amber)); color: #fff; }
+    .btn-wa { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--border); }
+    .btn-danger { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+
+    .hero { padding: 34px 0 24px; }
+    .hero-grid {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 28px;
+      padding: 26px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr; gap: 24px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill { display: inline-flex; padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .pill-teal { background: var(--teal-soft); color: var(--teal-dark); }
+    .pill-amber { background: var(--amber-soft); color: #92400e; }
+
+    h1 { font-size: clamp(1.9rem, 4.8vw, 2.95rem); line-height: 1.14; margin-bottom: 14px; }
+    h1 span { background: linear-gradient(90deg, var(--teal), var(--amber)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 20px; max-width: 600px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .stat strong { display: block; font-size: 0.96rem; }
+    .stat span { font-size: 0.78rem; color: var(--muted); }
+
+    .clinic-card {
+      background: linear-gradient(155deg, #0d2624 0%, #115e59 58%, #92400e 100%);
+      color: #fff; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .clinic-tag { display: inline-block; width: fit-content; background: rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .clinic-list { list-style: none; display: grid; gap: 9px; font-size: 0.9rem; }
+    .clinic-list li { background: rgba(255,255,255,0.1); padding: 10px 12px; border-radius: 12px; }
+
+    section { padding: 36px 0; }
+    .section-head { margin-bottom: 20px; }
+    .section-head h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: 5px; }
+    .section-head p { color: var(--muted); font-size: 0.94rem; }
+
+    .booking-grid { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); }
+    .panel-title { font-size: 1.18rem; font-weight: 800; margin-bottom: 4px; }
+    .panel-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
+    input, select {
+      width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid #c7dfd8;
+      background: #ffffff; color: var(--ink); font-size: 0.94rem; font-family: inherit;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+    .slot-btn { padding: 9px 6px; border-radius: 10px; border: 1px solid #c7dfd8; background: #fff; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .slot-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .slot-btn:disabled { background: #f4f4f5; color: #a1a1aa; cursor: not-allowed; text-decoration: line-through; }
+
+    .deposit-box {
+      background: var(--surface-soft);
+      border: 1.5px dashed var(--teal);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .deposit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .deposit-amount {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--teal-dark);
+    }
+    .iban-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 10px;
+      word-break: break-all;
+    }
+    .deposit-status-note {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 8px;
+      color: var(--warn);
+    }
+    .deposit-status-note.confirmed {
+      color: var(--ok);
+    }
+
+    .tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--surface-soft); padding: 5px; border-radius: 14px; margin-bottom: 16px; border: 1px solid var(--border);
+    }
+    .tab-btn { padding: 10px; border: 0; border-radius: 10px; background: transparent; font-weight: 700; font-size: 0.88rem; color: var(--muted); cursor: pointer; }
+    .tab-btn.active { background: #fff; color: var(--teal-dark); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
+
+    .alert { padding: 11px 14px; border-radius: 12px; font-size: 0.88rem; font-weight: 600; margin-bottom: 14px; display: none; }
+    .alert.show { display: block; }
+    .alert-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid #bbf7d0; }
+    .alert-err { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
+
+    .user-badge {
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .pet-chip {
+      display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px;
+      background: var(--amber-soft); color: #92400e; font-size: 0.78rem; font-weight: 800;
+    }
+
+    .appt-list { display: grid; gap: 10px; margin-top: 12px; }
+    .appt-item { border: 1px solid var(--border); background: #ffffff; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .appt-meta { font-size: 0.84rem; color: var(--muted); }
+    .status-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; }
+    .st-pending { background: var(--warn-soft); color: var(--warn); }
+    .st-approved { background: var(--ok-soft); color: var(--ok); }
+    .st-cancelled { background: #fee2e2; color: #b91c1c; }
+
+    .staff-panel { border: 2px solid #b5d8cf; }
+    .staff-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .mini-stat { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    .mini-stat strong { display: block; font-size: 1.25rem; color: var(--teal-dark); }
+    .mini-stat span { font-size: 0.76rem; color: var(--muted); }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 820px; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-soft); font-weight: 800; font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .card h3 { font-size: 1.08rem; margin: 8px 0 5px; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .map-frame { width: 100%; min-height: 270px; border: 0; border-radius: 16px; }
+
+    footer { background: #0d2624; color: #e6f4f1; padding: 22px 0; font-size: 0.88rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .mobile-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.97); border-top: 1px solid var(--border);
+      padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .two-col { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      body { padding-bottom: 0; }
+      .nav-links { display: flex; }
+      .hero-grid { grid-template-columns: 1.22fr 0.78fr; padding: 34px; }
+      .booking-grid { grid-template-columns: 1.25fr 0.75fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .contact-card { grid-template-columns: 1fr 1.1fr; padding: 28px; }
+      .mobile-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    Kapaklı Elit Veterinerlik • İnönü, Mandalı Sk. Yılmaz Plaza No:4A, Kapaklı • Tel: 0532 594 84 18
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">EV</span>
+        <span>
+          Kapaklı Elit Veterinerlik
+          <small>Veteriner Kliniği • Kapaklı</small>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#randevu">Randevu &amp; Üyelik</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#personel-panel">Personel Girişi</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#randevu" class="btn btn-teal btn-sm">Randevu Al</a>
+        <a href="#personel-panel" class="btn btn-outline btn-sm">Personel</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="pill-row">
+              <span class="pill pill-teal">Kapaklı / Tekirdağ</span>
+              <span class="pill pill-amber">Kedi • Köpek • Kuş • Papağan</span>
+            </div>
+            <h1>Sevimli Dostların Sağlığı İçin <span>Hızlı ve Düzenli</span> Randevu.</h1>
+            <p>
+              Üye olurken dostunun türünü (Kedi, Köpek, Kuş veya Papağan) ve adını kaydet;
+              istediğin gün ve saatte muayene, aşı veya bakım randevunu kolayca oluştur.
+            </p>
+            <div class="hero-actions">
+              <a href="#randevu" class="btn btn-teal">Randevu &amp; Kayıt Ekranı</a>
+              <a href="#" class="btn btn-wa" data-wa="Merhaba Kapaklı Elit Veterinerlik, randevu ve muayene bilgisi almak istiyorum.">
+                WhatsApp'tan Yaz
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat"><strong>4 Dost Türü</strong><span>Kedi, Köpek, Kuş, Papağan</span></div>
+              <div class="stat"><strong>500 TL Kapora</strong><span>Randevu güvencesi</span></div>
+              <div class="stat"><strong>Personel Onayı</strong><span>Anında durum &amp; bildirim</span></div>
+            </div>
+          </div>
+
+          <aside class="clinic-card">
+            <span class="clinic-tag">KAPAKLI ELİT VETERİNERLİK</span>
+            <h2>Dostunun türüne ve adına göre kayıtlı randevu akışı.</h2>
+            <ul class="clinic-list">
+              <li>🐾 Kedi &amp; Köpek muayene, aşı ve rutin kontrolleri</li>
+              <li>🦜 Kuş &amp; Papağan sağlık kontrolü ve bakım danışmanlığı</li>
+              <li>💳 500 TL kapora onayı ile düzenli randevu planı</li>
+            </ul>
+            <a href="#randevu" class="btn btn-amber">Hemen Kaydol veya Randevu Al</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="randevu">
+      <div class="container">
+        <div class="section-head">
+          <h2>Üye Kaydı / Girişi &amp; Randevu Oluşturma</h2>
+          <p>Üye olurken evcil hayvanının türünü ve adını seç; randevu alırken 500 TL kapora gönderimini onaylayıp kaydını tamamla.</p>
+        </div>
+
+        <div class="booking-grid">
+          <!-- Booking Form -->
+          <div class="panel">
+            <div class="panel-title">Gün ve Saat Seçerek Randevu Al</div>
+            <div class="panel-sub">Randevu oluştururken aşağıdaki IBAN'a 500 TL kapora gönderip "Gönderim Sağladım" butonuna basınız.</div>
+            <div id="bookingAlert" class="alert"></div>
+
+            <form id="bookingForm" novalidate>
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="apptOwnerName">Sahibi Ad Soyad *</label>
+                  <input type="text" id="apptOwnerName" placeholder="Örn: Burak Yılmaz" />
+                </div>
+                <div class="form-group">
+                  <label for="apptPhone">Telefon Numarası *</label>
+                  <input type="tel" id="apptPhone" placeholder="05XX XXX XX XX" />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="apptPetType">Evcil Hayvan Türü *</label>
+                  <select id="apptPetType">
+                    <option value="">Tür seçiniz...</option>
+                    <option value="Kedi">Kedi</option>
+                    <option value="Köpek">Köpek</option>
+                    <option value="Kuş">Kuş</option>
+                    <option value="Papağan">Papağan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="apptPetName">Evcil Hayvan Adı *</label>
+                  <input type="text" id="apptPetName" placeholder="Örn: Pamuk, Boncuk, Limon..." />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="apptService">İşlem / Hizmet *</label>
+                  <select id="apptService">
+                    <option value="">İşlem seçiniz...</option>
+                    <option value="Genel Muayene">Genel Muayene</option>
+                    <option value="Aşı &amp; Parazit Takibi">Aşı &amp; Parazit Takibi</option>
+                    <option value="Kuş / Papağan Kontrolü">Kuş / Papağan Kontrolü</option>
+                    <option value="Tırnak / Tüy / Hijyen Bakımı">Tırnak / Tüy / Hijyen Bakımı</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="apptDate">Randevu Günü *</label>
+                  <input type="date" id="apptDate" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Uygun Saat Seçimi *</label>
+                <div id="timeSlots" class="slots-grid"></div>
+                <input type="hidden" id="apptTime" />
+              </div>
+
+              <div class="form-group">
+                <label for="apptNote">Şikayet / Not (İsteğe bağlı)</label>
+                <input type="text" id="apptNote" placeholder="Örn: Aşı günü, iştahsızlık, rutin kontrol..." />
+              </div>
+
+              <!-- 500 TL Kapora IBAN Box -->
+              <div class="deposit-box">
+                <div class="deposit-top">
+                  <strong>Randevu Kapora Bilgisi</strong>
+                  <span class="deposit-amount">Kapora Tutarı: 500 TL</span>
+                </div>
+                <div class="appt-meta" style="margin-bottom: 8px;">
+                  Randevu saatinde gelinmemesi durumunda mağduriyet yaşanmaması için 500 TL kapora ödemesini aşağıdaki IBAN'a iletin:
+                </div>
+                <div class="iban-box" id="depositIbanText">TR00 0000 0000 0000 0000 0000 00</div>
+                <button type="button" id="confirmDepositBtn" class="btn btn-amber btn-sm">
+                  Gönderim Sağladım
+                </button>
+                <input type="hidden" id="depositSentFlag" value="0" />
+                <div id="depositStatusNote" class="deposit-status-note">
+                  Henüz "Gönderim Sağladım" onaylanmadı.
+                </div>
+              </div>
+
+              <div class="hero-actions" style="margin-bottom: 0;">
+                <button type="submit" class="btn btn-teal">Randevuyu Kaydet</button>
+                <button type="button" id="sendWaSummaryBtn" class="btn btn-wa">WhatsApp'tan da Gönder</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- User Login / Register / My Appointments -->
+          <div class="panel">
+            <div class="panel-title">Kullanıcı Hesabı &amp; Randevularım</div>
+            <div class="panel-sub">Giriş yap veya kayıt ol; evcil hayvan türü ve adı kayıt sırasında seçilir.</div>
+            <div id="authAlert" class="alert"></div>
+
+            <div id="loggedOutBox">
+              <div class="tabs">
+                <button type="button" id="tabLogin" class="tab-btn active">Giriş Yap</button>
+                <button type="button" id="tabRegister" class="tab-btn">Üye Ol / Kaydol</button>
+              </div>
+
+              <!-- Giriş Yap: Sadece Telefon ve Parola -->
+              <form id="loginForm" novalidate>
+                <div class="form-group">
+                  <label for="loginPhone">Telefon Numarası</label>
+                  <input type="tel" id="loginPhone" placeholder="05XX XXX XX XX" />
+                </div>
+                <div class="form-group">
+                  <label for="loginPass">Parola</label>
+                  <input type="password" id="loginPass" placeholder="Parolanız" />
+                </div>
+                <button type="submit" class="btn btn-teal" style="width: 100%;">Giriş Yap</button>
+              </form>
+
+              <!-- Üye Ol / Kaydol: Evcil Hayvan Türü + Adı + Telefon + Parola -->
+              <form id="registerForm" style="display: none;" novalidate>
+                <div class="form-group">
+                  <label for="regOwnerName">Adınız Soyadınız</label>
+                  <input type="text" id="regOwnerName" placeholder="Adınız Soyadınız" />
+                </div>
+                <div class="form-group">
+                  <label for="regPhone">Telefon Numarası *</label>
+                  <input type="tel" id="regPhone" placeholder="05XX XXX XX XX" />
+                </div>
+                <div class="two-col">
+                  <div class="form-group">
+                    <label for="regPetType">Evcil Hayvan Türü *</label>
+                    <select id="regPetType">
+                      <option value="">Seçiniz...</option>
+                      <option value="Kedi">Kedi</option>
+                      <option value="Köpek">Köpek</option>
+                      <option value="Kuş">Kuş</option>
+                      <option value="Papağan">Papağan</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="regPetName">Evcil Hayvan Adı *</label>
+                    <input type="text" id="regPetName" placeholder="Örn: Mırmır, Max..." />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="regPass">Parola *</label>
+                  <input type="password" id="regPass" placeholder="En az 4 karakter" />
+                </div>
+                <button type="submit" class="btn btn-amber" style="width: 100%;">Üye Ol ve Kaydol</button>
+              </form>
+            </div>
+
+            <div id="loggedInBox" style="display: none;">
+              <div class="user-badge">
+                <div>
+                  <strong id="activeUserName">Üye Adı</strong>
+                  <div class="appt-meta" id="activeUserPhone">05XX...</div>
+                  <span class="pet-chip" id="activePetInfo">🐾 Tür • Ad</span>
+                </div>
+                <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Çıkış Yap</button>
+              </div>
+              <strong style="font-size: 0.9rem;">Kayıtlı Randevularım</strong>
+              <div id="userAppointmentsList" class="appt-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Staff Panel -->
+    <section id="personel-panel">
+      <div class="container">
+        <div class="section-head">
+          <h2>Yetkili Personel Girişi &amp; Randevu Takibi</h2>
+          <p>Yetkili personel giriş yaptığında müşteri numarasını, evcil hayvan türünü ve adını, 500 TL kapora durumunu, gün ve saati görür; onaylayıp WhatsApp bildirimi gönderebilir.</p>
+        </div>
+
+        <div class="panel staff-panel">
+          <div id="staffLoginBox">
+            <div class="panel-title">Personel Paneli Girişi</div>
+            <div class="panel-sub">Yetkili personel erişimi için personel kodunu girin (Demo şifre: <code>1234</code>).</div>
+            <div id="staffAlert" class="alert"></div>
+            <form id="staffLoginForm" class="two-col" style="max-width: 480px; align-items: end;" novalidate>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="staffPin">Personel Şifresi</label>
+                <input type="password" id="staffPin" placeholder="Şifre giriniz" />
+              </div>
+              <button type="submit" class="btn btn-teal">Panele Gir</button>
+            </form>
+          </div>
+
+          <div id="staffDashboardBox" style="display: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;">
+              <div>
+                <div class="panel-title">Klinik Randevu Listesi (Yetkili Görünüm)</div>
+                <div class="panel-sub" style="margin-bottom: 0;">Randevuları gün, saat, evcil hayvan ve 500 TL kapora bilgisiyle inceleyin; tek tıkla onaylayın.</div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <input type="date" id="staffDateFilter" style="width: auto;" />
+                <button type="button" id="clearDateFilterBtn" class="btn btn-outline btn-sm">Tüm Günler</button>
+                <button type="button" id="staffLogoutBtn" class="btn btn-danger btn-sm">Çıkış</button>
+              </div>
+            </div>
+
+            <div id="staffNotifyBanner" class="alert"></div>
+
+            <div class="staff-stats">
+              <div class="mini-stat"><strong id="statTotal">0</strong><span>Toplam Randevu</span></div>
+              <div class="mini-stat"><strong id="statPending">0</strong><span>Onay Bekleyen</span></div>
+              <div class="mini-stat"><strong id="statApproved">0</strong><span>Onaylanan</span></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Gün</th>
+                    <th>Saat</th>
+                    <th>Sahibi &amp; Numara</th>
+                    <th>Evcil Hayvan</th>
+                    <th>İşlem</th>
+                    <th>500 TL Kapora</th>
+                    <th>Durum</th>
+                    <th>İşlem &amp; Bildirim</th>
+                  </tr>
+                </thead>
+                <tbody id="staffTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="hizmetler">
+      <div class="container">
+        <div class="section-head">
+          <h2>Klinik Hizmet Alanları</h2>
+          <p>Hızlı seçim yaparak doğrudan randevu formunda ilgili hizmeti işaretleyebilirsin.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div><span class="pill pill-teal">Muayene &amp; Aşı</span><h3>Genel Muayene &amp; Aşı</h3><p>Kedi ve köpekler için klinik muayene, koruyucu aşı ve parazit uygulamaları.</p></div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="selectServiceAndScroll('Aşı & Parazit Takibi')">Randevu Formunda Seç</button>
+          </article>
+          <article class="card">
+            <div><span class="pill pill-amber">Kuş &amp; Papağan</span><h3>Kuş &amp; Papağan Bakımı</h3><p>Kuş ve papağanların sağlık kontrolü, genel durum takibi ve bakım danışmanlığı.</p></div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="selectServiceAndScroll('Kuş / Papağan Kontrolü')">Randevu Formunda Seç</button>
+          </article>
+          <article class="card">
+            <div><span class="pill pill-teal">Rutin Bakım</span><h3>Hijyen &amp; Günlük Bakım</h3><p>Dostların konforu için düzenli kontrol ve klinik bakım randevuları.</p></div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="selectServiceAndScroll('Tırnak / Tüy / Hijyen Bakımı')">Randevu Formunda Seç</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="iletisim">
+      <div class="container">
+        <div class="section-head">
+          <h2>Konum ve İletişim</h2>
+          <p>Kapaklı Elit Veterinerlik iletişim bilgileri ve harita görünümü.</p>
+        </div>
+        <div class="contact-card">
+          <div>
+            <h3 style="font-size: 1.2rem; margin-bottom: 12px;">Kapaklı Elit Veterinerlik</h3>
+            <p style="margin-bottom: 8px;"><strong>Adres:</strong> İnönü, Mandalı Sk. Yılmaz Plaza No:4A, 59510 Kapaklı/Tekirdağ</p>
+            <p style="margin-bottom: 8px;"><strong>Çalışma Saatleri:</strong> Pzt–Cmt 09:00 – 21:00 • Paz 09:00 – 16:00</p>
+            <p style="margin-bottom: 18px;"><strong>Telefon / WhatsApp:</strong> 0532 594 84 18</p>
+            <a href="#" class="btn btn-wa" data-wa="Merhaba Kapaklı Elit Veterinerlik, adres ve randevu bilgisi almak istiyorum.">WhatsApp Mesajı Gönder</a>
+          </div>
+          <iframe class="map-frame" title="Kapaklı Elit Veterinerlik Harita" src="https://www.openstreetmap.org/export/embed.html?bbox=27.955%2C41.320%2C27.988%2C41.342&layer=mapnik" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <strong>Kapaklı Elit Veterinerlik • Kapaklı / Tekirdağ</strong>
+      <span>© 2026 Kapaklı Elit Veterinerlik. Randevu ve hasta kayıt sistemi.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="#randevu" class="btn btn-teal">Randevu Al</a>
+    <a href="#" class="btn btn-wa" data-wa="Merhaba Kapaklı Elit Veterinerlik, randevu bilgisi almak istiyorum.">WhatsApp</a>
+  </div>
+
+  <script>
+    const PHONE_NUMBER = "905325948418";
+    const DEPOSIT_IBAN = "TR00 0000 0000 0000 0000 0000 00";
+    const DEPOSIT_AMOUNT = "500 TL";
+    const STAFF_PIN = "1234";
+    const memoryStore = {};
+
+    const STORAGE_KEYS = {
+      users: "elit_vet_users_v2",
+      appts: "elit_vet_appts_v2",
+      currentUser: "elit_vet_current_user_v2",
+      staffAuth: "elit_vet_staff_auth_v2"
+    };
+
+    const DEFAULT_SLOTS = [
+      "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
+      "13:30", "14:00", "14:30", "15:00", "16:00", "17:00", "18:00", "19:30"
+    ];
+
+    document.getElementById("depositIbanText").textContent = DEPOSIT_IBAN;
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (raw !== null) return JSON.parse(raw);
+      } catch {}
+      return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : fallback;
+    }
+
+    function saveJSON(key, val) {
+      memoryStore[key] = val;
+      try { window.localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function removeKey(key) {
+      delete memoryStore[key];
+      try { window.localStorage.removeItem(key); } catch {}
+    }
+
+    function normalizePhone(p) { return String(p || "").replace(/\D/g, ""); }
+
+    function toWhatsAppIntlPhone(rawPhone) {
+      const digits = normalizePhone(rawPhone);
+      if (!digits) return "";
+      if (digits.startsWith("90") && digits.length >= 12) return digits;
+      if (digits.startsWith("0") && digits.length === 11) return "90" + digits.slice(1);
+      if (digits.length === 10) return "90" + digits;
+      return digits;
+    }
+
+    function buildNotificationUrl(appt, type) {
+      const intlPhone = toWhatsAppIntlPhone(appt.phone);
+      if (!intlPhone) return null;
+      const petText = `${appt.petName || "Dostunuz"} (${appt.petType || "Evcil Hayvan"})`;
+      const text = type === "approved"
+        ? `Merhaba ${appt.ownerName}, Kapaklı Elit Veterinerlik randevunuz ONAYLANDI.\n• Hasta: ${petText}\n• İşlem: ${appt.service}\n• Tarih: ${appt.date}\n• Saat: ${appt.time}\n• Kapora: ${DEPOSIT_AMOUNT} (${appt.depositSent ? "Gönderim Sağlandı" : "Bekliyor"})`
+        : `Merhaba ${appt.ownerName}, Kapaklı Elit Veterinerlik'teki ${appt.date} tarihli ${appt.time} saatli (${petText}) randevunuz iptal edilmiştir.`;
+      return `https://wa.me/${intlPhone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function showAlert(elId, msg, type = "ok") {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `alert show ${type === "ok" ? "alert-ok" : "alert-err"}`;
+    }
+
+    function hideAlert(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.className = "alert";
+      el.textContent = "";
+    }
+
+    function resetDepositConfirmation() {
+      document.getElementById("depositSentFlag").value = "0";
+      const note = document.getElementById("depositStatusNote");
+      note.textContent = 'Henüz "Gönderim Sağladım" onaylanmadı.';
+      note.classList.remove("confirmed");
+    }
+
+    document.getElementById("confirmDepositBtn").addEventListener("click", () => {
+      document.getElementById("depositSentFlag").value = "1";
+      const note = document.getElementById("depositStatusNote");
+      note.textContent = `✓ ${DEPOSIT_AMOUNT} kapora gönderimi işaretlendi ("Gönderim Sağladım").`;
+      note.classList.add("confirmed");
+    });
+
+    function ensureInitialAppointments() {
+      const existing = loadJSON(STORAGE_KEYS.appts, null);
+      if (!Array.isArray(existing)) {
+        const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+        saveJSON(STORAGE_KEYS.appts, [{
+          id: "seed-vet-1",
+          ownerName: "Selin Kaya",
+          phone: "05321112233",
+          petType: "Papağan",
+          petName: "Paşa",
+          service: "Kuş / Papağan Kontrolü",
+          date: tomorrow,
+          time: "10:30",
+          note: "Genel kontrol",
+          depositSent: true,
+          status: "Onaylandı",
+          createdAt: new Date().toISOString()
+        }]);
+      }
+    }
+
+    const dateInput = document.getElementById("apptDate");
+    const slotsContainer = document.getElementById("timeSlots");
+    const timeHidden = document.getElementById("apptTime");
+
+    function initDateInput() {
+      const today = new Date().toISOString().split("T")[0];
+      dateInput.min = today;
+      dateInput.value = today;
+    }
+
+    function renderTimeSlots() {
+      const selectedDate = dateInput.value;
+      const appts = loadJSON(STORAGE_KEYS.appts, []);
+      slotsContainer.innerHTML = "";
+      timeHidden.value = "";
+      if (!selectedDate) return;
+
+      const takenTimes = new Set(
+        appts.filter((a) => a.date === selectedDate && a.status !== "İptal Edildi").map((a) => a.time)
+      );
+
+      DEFAULT_SLOTS.forEach((slot) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn";
+        btn.textContent = slot;
+        if (takenTimes.has(slot)) {
+          btn.disabled = true;
+        } else {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".slot-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            timeHidden.value = slot;
+          });
+        }
+        slotsContainer.appendChild(btn);
+      });
+    }
+
+    dateInput.addEventListener("change", renderTimeSlots);
+
+    function syncFormWithCurrentUser() {
+      const currentPhone = loadJSON(STORAGE_KEYS.currentUser, null);
+      const users = loadJSON(STORAGE_KEYS.users, []);
+      if (currentPhone) {
+        const u = users.find((x) => normalizePhone(x.phone) === normalizePhone(currentPhone));
+        if (u) {
+          document.getElementById("apptOwnerName").value = u.ownerName;
+          document.getElementById("apptPhone").value = u.phone;
+          document.getElementById("apptPetType").value = u.petType;
+          document.getElementById("apptPetName").value = u.petName;
+        }
+      }
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideAlert("bookingAlert");
+
+      const ownerName = document.getElementById("apptOwnerName").value.trim();
+      const phone = normalizePhone(document.getElementById("apptPhone").value);
+      const petType = document.getElementById("apptPetType").value;
+      const petName = document.getElementById("apptPetName").value.trim();
+      const service = document.getElementById("apptService").value;
+      const date = document.getElementById("apptDate").value;
+      const time = document.getElementById("apptTime").value;
+      const note = document.getElementById("apptNote").value.trim();
+      const depositSent = document.getElementById("depositSentFlag").value === "1";
+
+      if (!ownerName || phone.length < 7 || !petType || !petName || !service || !date || !time) {
+        showAlert("bookingAlert", "Lütfen sahip adı, telefon, evcil hayvan türü/adı, işlem, gün ve saat seçimini tamamlayın.", "err");
+        return;
+      }
+
+      if (!depositSent) {
+        showAlert("bookingAlert", `Randevu oluşturmak için ${DEPOSIT_AMOUNT} kapora gönderimini onaylayıp "Gönderim Sağladım" butonuna basın.`, "err");
+        return;
+      }
+
+      const appts = loadJSON(STORAGE_KEYS.appts, []);
+      if (appts.some((a) => a.date === date && a.time === time && a.status !== "İptal Edildi")) {
+        showAlert("bookingAlert", "Seçilen gün ve saat dolu. Lütfen başka bir saat seçin.", "err");
+        renderTimeSlots();
+        return;
+      }
+
+      appts.push({
+        id: "apt-" + Date.now(),
+        ownerName, phone, petType, petName, service, date, time, note,
+        depositSent: true,
+        status: "Onay Bekliyor",
+        createdAt: new Date().toISOString()
+      });
+      saveJSON(STORAGE_KEYS.appts, appts);
+
+      showAlert("bookingAlert", `Randevunuz (${DEPOSIT_AMOUNT} kapora gönderimi onaylı) kaydedildi: ${petName} (${petType}) • ${date} ${time}.`, "ok");
+      timeHidden.value = "";
+      document.getElementById("apptNote").value = "";
+      resetDepositConfirmation();
+      renderTimeSlots();
+      renderUserSection();
+      renderStaffDashboard();
+    });
+
+    document.getElementById("sendWaSummaryBtn").addEventListener("click", () => {
+      const ownerName = document.getElementById("apptOwnerName").value.trim() || "Belirtilmedi";
+      const phone = document.getElementById("apptPhone").value.trim() || "Belirtilmedi";
+      const petType = document.getElementById("apptPetType").value || "Belirtilmedi";
+      const petName = document.getElementById("apptPetName").value.trim() || "Belirtilmedi";
+      const service = document.getElementById("apptService").value || "Belirtilmedi";
+      const date = document.getElementById("apptDate").value || "Belirtilmedi";
+      const time = document.getElementById("apptTime").value || "Saat seçilmedi";
+      const depositSent = document.getElementById("depositSentFlag").value === "1" ? "Gönderim Sağlandı (500 TL)" : "Onaylanmadı";
+      const msg = `Merhaba Kapaklı Elit Veterinerlik, randevu talebim:\n• Sahibi: ${ownerName}\n• Numara: ${phone}\n• Evcil Hayvan: ${petName} (${petType})\n• İşlem: ${service}\n• Gün: ${date}\n• Saat: ${time}\n• Kapora: ${depositSent}`;
+      window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    });
+
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    function switchAuthTab(mode) {
+      hideAlert("authAlert");
+      const isReg = mode === "register";
+      tabRegister.classList.toggle("active", isReg);
+      tabLogin.classList.toggle("active", !isReg);
+      registerForm.style.display = isReg ? "block" : "none";
+      loginForm.style.display = isReg ? "none" : "block";
+    }
+
+    tabLogin.addEventListener("click", () => switchAuthTab("login"));
+    tabRegister.addEventListener("click", () => switchAuthTab("register"));
+
+    registerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideAlert("authAlert");
+
+      const ownerName = document.getElementById("regOwnerName").value.trim() || "Üye";
+      const phone = normalizePhone(document.getElementById("regPhone").value);
+      const petType = document.getElementById("regPetType").value;
+      const petName = document.getElementById("regPetName").value.trim();
+      const pass = document.getElementById("regPass").value;
+
+      if (phone.length < 7) {
+        showAlert("authAlert", "Lütfen geçerli bir telefon numarası girin.", "err");
+        return;
+      }
+      if (!petType) {
+        showAlert("authAlert", "Lütfen evcil hayvan türünü (Kedi, Köpek, Kuş veya Papağan) seçin.", "err");
+        return;
+      }
+      if (!petName) {
+        showAlert("authAlert", "Lütfen evcil hayvanınızın adını girin.", "err");
+        return;
+      }
+      if (!pass || pass.length < 4) {
+        showAlert("authAlert", "Parola en az 4 karakter olmalıdır.", "err");
+        return;
+      }
+
+      const users = loadJSON(STORAGE_KEYS.users, []);
+      if (users.some((u) => normalizePhone(u.phone) === phone)) {
+        showAlert("authAlert", "Bu telefon numarası ile zaten üyelik açılmış. Giriş sekmesinden giriş yapabilirsiniz.", "err");
+        return;
+      }
+
+      users.push({ ownerName, phone, petType, petName, pass });
+      saveJSON(STORAGE_KEYS.users, users);
+      saveJSON(STORAGE_KEYS.currentUser, phone);
+
+      registerForm.reset();
+      showAlert("authAlert", `Üyelik açıldı! Dostunuz: ${petName} (${petType}).`, "ok");
+      syncFormWithCurrentUser();
+      renderUserSection();
+    });
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideAlert("authAlert");
+
+      const phone = normalizePhone(document.getElementById("loginPhone").value);
+      const pass = document.getElementById("loginPass").value;
+      const users = loadJSON(STORAGE_KEYS.users, []);
+      const found = users.find((u) => normalizePhone(u.phone) === phone && u.pass === pass);
+
+      if (!found) {
+        showAlert("authAlert", "Telefon numarası veya parola hatalı.", "err");
+        return;
+      }
+
+      saveJSON(STORAGE_KEYS.currentUser, found.phone);
+      loginForm.reset();
+      showAlert("authAlert", `Hoş geldiniz, ${found.ownerName}.`, "ok");
+      syncFormWithCurrentUser();
+      renderUserSection();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      removeKey(STORAGE_KEYS.currentUser);
+      hideAlert("authAlert");
+      switchAuthTab("login");
+      renderUserSection();
+    });
+
+    function getStatusBadgeClass(status) {
+      if (status === "Onaylandı") return "st-approved";
+      if (status === "İptal Edildi") return "st-cancelled";
+      return "st-pending";
+    }
+
+    function renderUserSection() {
+      const currentPhone = loadJSON(STORAGE_KEYS.currentUser, null);
+      const users = loadJSON(STORAGE_KEYS.users, []);
+      const loggedOutBox = document.getElementById("loggedOutBox");
+      const loggedInBox = document.getElementById("loggedInBox");
+
+      if (!currentPhone) {
+        loggedOutBox.style.display = "block";
+        loggedInBox.style.display = "none";
+        return;
+      }
+
+      const normCurrent = normalizePhone(currentPhone);
+      const user = users.find((u) => normalizePhone(u.phone) === normCurrent);
+      if (!user) {
+        removeKey(STORAGE_KEYS.currentUser);
+        loggedOutBox.style.display = "block";
+        loggedInBox.style.display = "none";
+        return;
+      }
+
+      loggedOutBox.style.display = "none";
+      loggedInBox.style.display = "block";
+      document.getElementById("activeUserName").textContent = user.ownerName;
+      document.getElementById("activeUserPhone").textContent = user.phone;
+      document.getElementById("activePetInfo").textContent = `🐾 ${user.petType} • ${user.petName}`;
+
+      const appts = loadJSON(STORAGE_KEYS.appts, []).filter((a) => normalizePhone(a.phone) === normCurrent);
+      const listEl = document.getElementById("userAppointmentsList");
+
+      if (appts.length === 0) {
+        listEl.innerHTML = `<div class="appt-meta">Henüz kayıtlı randevunuz bulunmuyor.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = appts
+        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+        .map((a) => `
+          <div class="appt-item">
+            <div>
+              <strong>${a.petName} (${a.petType}) — ${a.service}</strong>
+              <div class="appt-meta">${a.date} • Saat: <strong>${a.time}</strong> • Kapora: ${a.depositSent ? "500 TL Gönderildi" : "Bekliyor"}</div>
+              ${a.status === "Onaylandı" ? `<div style="font-size:0.8rem; color:#15803d; font-weight:700; margin-top:2px;">✓ Randevunuz onaylandı</div>` : ""}
+            </div>
+            <span class="status-pill ${getStatusBadgeClass(a.status)}">${a.status}</span>
+          </div>
+        `).join("");
+    }
+
+    const staffLoginBox = document.getElementById("staffLoginBox");
+    const staffDashboardBox = document.getElementById("staffDashboardBox");
+    const staffDateFilter = document.getElementById("staffDateFilter");
+
+    document.getElementById("staffLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      hideAlert("staffAlert");
+      const pin = document.getElementById("staffPin").value.trim();
+      if (pin !== STAFF_PIN) {
+        showAlert("staffAlert", "Personel şifresi hatalı.", "err");
+        return;
+      }
+      saveJSON(STORAGE_KEYS.staffAuth, true);
+      document.getElementById("staffPin").value = "";
+      renderStaffAuth();
+    });
+
+    document.getElementById("staffLogoutBtn").addEventListener("click", () => {
+      removeKey(STORAGE_KEYS.staffAuth);
+      renderStaffAuth();
+    });
+
+    staffDateFilter.addEventListener("change", renderStaffDashboard);
+    document.getElementById("clearDateFilterBtn").addEventListener("click", () => {
+      staffDateFilter.value = "";
+      renderStaffDashboard();
+    });
+
+    function updateAppointmentStatus(id, nextStatus, openWa = false) {
+      const appts = loadJSON(STORAGE_KEYS.appts, []);
+      let targetAppt = null;
+      const updated = appts.map((a) => {
+        if (a.id === id) {
+          targetAppt = { ...a, status: nextStatus };
+          return targetAppt;
+        }
+        return a;
+      });
+      saveJSON(STORAGE_KEYS.appts, updated);
+      renderTimeSlots();
+      renderUserSection();
+      renderStaffDashboard();
+
+      if (targetAppt) {
+        const waUrl = buildNotificationUrl(targetAppt, nextStatus === "Onaylandı" ? "approved" : "cancelled");
+        showAlert("staffNotifyBanner", `${targetAppt.petName} (${targetAppt.petType}) • ${targetAppt.date} ${targetAppt.time} randevusu "${nextStatus}" olarak güncellendi.`, "ok");
+        if (openWa && waUrl) window.open(waUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function sendDirectNotification(id, type) {
+      const appt = loadJSON(STORAGE_KEYS.appts, []).find((a) => a.id === id);
+      if (!appt) return;
+      const waUrl = buildNotificationUrl(appt, type);
+      if (waUrl) window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function deleteAppointment(id) {
+      const appts = loadJSON(STORAGE_KEYS.appts, []).filter((a) => a.id !== id);
+      saveJSON(STORAGE_KEYS.appts, appts);
+      renderTimeSlots();
+      renderUserSection();
+      renderStaffDashboard();
+    }
+
+    function renderStaffDashboard() {
+      const allAppts = loadJSON(STORAGE_KEYS.appts, []);
+      document.getElementById("statTotal").textContent = allAppts.length;
+      document.getElementById("statPending").textContent = allAppts.filter((a) => a.status === "Onay Bekliyor").length;
+      document.getElementById("statApproved").textContent = allAppts.filter((a) => a.status === "Onaylandı").length;
+
+      const filterDate = staffDateFilter.value;
+      const filtered = (filterDate ? allAppts.filter((a) => a.date === filterDate) : allAppts).sort((a, b) =>
+        (a.date + a.time).localeCompare(b.date + b.time)
+      );
+
+      const tbody = document.getElementById("staffTableBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#4f6662; padding:18px;">Seçilen kriterde randevu bulunamadı.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((a) => `
+        <tr>
+          <td><strong>${a.date}</strong></td>
+          <td><strong>${a.time}</strong></td>
+          <td>${a.ownerName}<div class="appt-meta">${a.phone}</div></td>
+          <td><strong>${a.petName || "-"}</strong> <span class="pill pill-amber">${a.petType || "-"}</span>${a.note ? `<div class="appt-meta">Not: ${a.note}</div>` : ""}</td>
+          <td>${a.service}</td>
+          <td><span class="status-pill ${a.depositSent ? "st-approved" : "st-pending"}">${a.depositSent ? "500 TL Gönderildi" : "Bekliyor"}</span></td>
+          <td><span class="status-pill ${getStatusBadgeClass(a.status)}">${a.status}</span></td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-wa btn-sm" onclick="updateAppointmentStatus('${a.id}', 'Onaylandı', true)">Onayla &amp; WP Bildir</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="sendDirectNotification('${a.id}', 'approved')">WP Onay At</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="updateAppointmentStatus('${a.id}', 'İptal Edildi', false)">İptal</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteAppointment('${a.id}')">Sil</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderStaffAuth() {
+      const isAuthed = Boolean(loadJSON(STORAGE_KEYS.staffAuth, false));
+      staffLoginBox.style.display = isAuthed ? "none" : "block";
+      staffDashboardBox.style.display = isAuthed ? "block" : "none";
+      if (isAuthed) renderStaffDashboard();
+    }
+
+    function selectServiceAndScroll(serviceName) {
+      document.getElementById("apptService").value = serviceName;
+      document.getElementById("randevu").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-wa]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        const text = el.getAttribute("data-wa") || "Merhaba, randevu bilgisi almak istiyorum.";
+        window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      });
+    });
+
+    ensureInitialAppointments();
+    initDateInput();
+    renderTimeSlots();
+    syncFormWithCurrentUser();
+    renderUserSection();
+    renderStaffAuth();
+  </script>
+</body>
+</html>
